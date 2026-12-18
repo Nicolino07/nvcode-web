@@ -1,0 +1,16 @@
+services:
+  nvcode-web:
+    image: nginx:alpine
+    container_name: nvcode-web
+    restart: unless-stopped
+    expose:
+      - "80"                  # solo visible dentro de la red docker (lo publica NPM)
+    volumes:
+      - ./html:/usr/share/nginx/html:ro
+    mem_limit: 64m
+    networks:
+      - proxy-network
+
+networks:
+  proxy-network:
+    external: true
